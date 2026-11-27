@@ -25,6 +25,17 @@ export default function SideNav() {
         }
     }
 
+    const handleContactClick = (e) => {
+        if (pathName === '/') {
+            e.preventDefault()
+            if (lenis) {
+                lenis.scrollTo('#contact', { duration: 1.4 })
+            } else {
+                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+            }
+        }
+    }
+
     console.log(pathName)
     if(pathName.startsWith('/projects/')) return null
 
@@ -37,6 +48,7 @@ export default function SideNav() {
                     <Link href="/#about">About</Link>
                     <Link href="/#services" onClick={handleServicesClick}>Services</Link>
                     <Link href="/projects">Projects</Link>
+                    <Link href="/#contact" onClick={handleContactClick} className="text-(--accent-color) hover:opacity-80 transition-opacity">Contact</Link>
                 </nav>
 
                 <div className="w-fit flex gap-8 flex-wrap">

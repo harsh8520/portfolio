@@ -4,10 +4,12 @@ import { motion } from 'motion/react'
 import Image from 'next/image'
 import { useEffect, useRef } from 'react'
 import SplitType from 'split-type'
+import { useLenis } from 'lenis/react'
 import heroImage from '../../public/hero-image.jpeg'
 
 const Herotext = () => {
     const textRef = useRef(null)
+    const lenis = useLenis()
 
     useEffect(() => {
         const split = new SplitType(textRef.current, {
@@ -112,6 +114,32 @@ const Herotext = () => {
                         deployment, I build digital experiences that combine clean
                         design with solid engineering.
                     </p>
+
+                    {/* CTA */}
+                    <motion.button
+                        variants={childrenVariant}
+                        onClick={() => {
+                            if (lenis) {
+                                lenis.scrollTo('#contact', { duration: 1.6 })
+                            } else {
+                                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+                            }
+                        }}
+                        className="para-text mt-8 inline-flex items-center gap-3 bg-(--secondary) text-(--primary) hover:bg-(--accent-color) px-7 py-3.5 text-sm font-medium tracking-wide transition-colors duration-300 cursor-pointer group"
+                    >
+                        Let&apos;s Talk
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="w-4 h-4 translate-x-0 group-hover:translate-x-1 transition-transform duration-300"
+                        >
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </motion.button>
                 </motion.div>
 
             </div>

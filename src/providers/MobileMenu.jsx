@@ -20,6 +20,18 @@ const MobileMenu = ({ setIsOpen, iconSize, isOpen }) => {
         }
     };
 
+    const handleContactClick = (e) => {
+        setIsOpen(false);
+        if (pathName === "/") {
+            e.preventDefault();
+            if (lenis) {
+                lenis.scrollTo("#contact", { duration: 1.4 });
+            } else {
+                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+    };
+
     const iconContainerVariants = {
         hidden: {
             x: 15,
@@ -163,6 +175,10 @@ const MobileMenu = ({ setIsOpen, iconSize, isOpen }) => {
 
                 <motion.div onClick={() => setIsOpen(!isOpen)} variants={itemVariants}>
                     <Link href="/projects">Projects</Link>
+                </motion.div>
+
+                <motion.div variants={itemVariants}>
+                    <Link href="/#contact" onClick={handleContactClick} className="text-(--accent-color)">Contact</Link>
                 </motion.div>
             </motion.nav>
 
