@@ -1,9 +1,9 @@
 'use client'
 
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useForm } from '@/hooks/useForm'
+import { useForm, validators } from '@/hooks/useForm'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -53,14 +53,45 @@ const Footer = () => {
     const footerRef = useRef(null)
     const backdropRef = useRef(null)
 
-    const { register, handleSubmit } = useForm({
-        fullName: '',
-        email: '',
-        message: '',
-    })
+    const { register, handleSubmit, errors, reset } = useForm(
+        { fullName: '', email: '', message: '' },
+        {
+            fullName: [validators.required(), validators.name()],
+            email: [validators.required(), validators.email()],
+            message: [
+                validators.required(),
+                validators.minLength(10, 'Message must be at least 10 characters.'),
+                validators.maxLength(2000),
+                validators.noHtml(),
+                validators.noScript(),
+            ],
+        }
+    )
 
-    const onSubmit = () => {
-        // Static form for now — submission logic will be added later
+    const [status, setStatus] = useState('idle') // 'idle' | 'loading' | 'success' | 'error'
+    const [serverError, setServerError] = useState('')
+
+    const onSubmit = async (values) => {
+        setStatus('loading')
+        setServerError('')
+        try {
+            const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(values),
+            })
+            const data = await res.json()
+            if (!res.ok) {
+                setServerError(data.error || 'Something went wrong. Please try again.')
+                setStatus('error')
+            } else {
+                setStatus('success')
+                reset()
+            }
+        } catch {
+            setServerError('Network error. Please try again.')
+            setStatus('error')
+        }
     }
 
     useLayoutEffect(() => {
@@ -164,45 +195,88 @@ const Footer = () => {
                         ))}
                     </div>
 
-                    {/* Right: Static Contact Form Card */}
+                    {/* Right: Contact Form Card */}
                     <div className="lg:col-span-7 w-full lg:max-w-5xl lg:ml-auto">
                         <form
                             onSubmit={handleSubmit(onSubmit)}
-                            className="bg-(--secondary) text-(--primary) p-7 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] flex flex-col gap-7"
+                            noValidate
+                            className="bg-(--secondary) text-(--primary) p-7 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] flex flex-col gap-6"
                         >
-                            <div>
+                            {/* Honeypot — hidden from humans, bots fill it */}
+                            <input
+                                type="text"
+                                name="website"
+                                tabIndex={-1}
+                                autoComplete="off"
+                                aria-hidden="true"
+                                className="absolute -left-[9999px] opacity-0 h-0 w-0"
+                            />
+
+                            {/* Full Name */}
+                            <div className="flex flex-col gap-1">
                                 <input
                                     type="text"
                                     placeholder="Full Name"
                                     {...register('fullName')}
-                                    className="para-text w-full bg-transparent border-b border-(--primary)/30 focus:border-(--accent-color) pb-3 text-sm sm:text-base font-medium placeholder:text-(--primary)/75 outline-none transition-colors"
+                                    className={`para-text w-full bg-transparent border-b pb-3 text-sm sm:text-base font-medium placeholder:text-(--primary)/75 outline-none transition-colors ${errors.fullName ? 'border-(--accent-color)' : 'border-(--primary)/30 focus:border-(--accent-color)'}`}
                                 />
+                                {errors.fullName && (
+                                    <p id="fullName-error" className="para-text text-xs text-(--accent-color) mt-1">
+                                        {errors.fullName}
+                                    </p>
+                                )}
                             </div>
 
-                            <div>
+                            {/* Email */}
+                            <div className="flex flex-col gap-1">
                                 <input
                                     type="email"
                                     placeholder="Email Address"
                                     {...register('email')}
-                                    className="para-text w-full bg-transparent border-b border-(--primary)/30 focus:border-(--accent-color) pb-3 text-sm sm:text-base font-medium placeholder:text-(--primary)/75 outline-none transition-colors"
+                                    className={`para-text w-full bg-transparent border-b pb-3 text-sm sm:text-base font-medium placeholder:text-(--primary)/75 outline-none transition-colors ${errors.email ? 'border-(--accent-color)' : 'border-(--primary)/30 focus:border-(--accent-color)'}`}
                                 />
+                                {errors.email && (
+                                    <p id="email-error" className="para-text text-xs text-(--accent-color) mt-1">
+                                        {errors.email}
+                                    </p>
+                                )}
                             </div>
 
-                            <div>
+                            {/* Message */}
+                            <div className="flex flex-col gap-1">
                                 <textarea
                                     rows={5}
                                     placeholder="Describe your enquiry, request, project..."
                                     {...register('message')}
-                                    className="para-text w-full bg-transparent border-b border-(--primary)/30 focus:border-(--accent-color) pb-2 text-sm sm:text-base font-medium placeholder:text-(--primary)/75 outline-none resize-none transition-colors"
+                                    className={`para-text w-full bg-transparent border-b pb-2 text-sm sm:text-base font-medium placeholder:text-(--primary)/75 outline-none resize-none transition-colors ${errors.message ? 'border-(--accent-color)' : 'border-(--primary)/30 focus:border-(--accent-color)'}`}
                                 />
+                                {errors.message && (
+                                    <p id="message-error" className="para-text text-xs text-(--accent-color) mt-1">
+                                        {errors.message}
+                                    </p>
+                                )}
                             </div>
 
+                            {/* Server-level feedback */}
+                            {status === 'success' && (
+                                <p className="para-text text-sm text-green-400">
+                                    ✓ Message sent! I&apos;ll get back to you soon.
+                                </p>
+                            )}
+                            {status === 'error' && serverError && (
+                                <p className="para-text text-sm text-(--accent-color)">
+                                    {serverError}
+                                </p>
+                            )}
+
+                            {/* Submit */}
                             <div className="flex justify-end pt-1">
                                 <button
                                     type="submit"
-                                    className="para-text w-full sm:w-[70%] bg-(--primary) text-(--secondary) hover:bg-(--accent-color) py-3 px-6 text-sm sm:text-base font-medium tracking-wide cursor-pointer transition-colors duration-300"
+                                    disabled={status === 'loading'}
+                                    className="para-text w-full sm:w-[70%] bg-(--primary) text-(--secondary) hover:bg-(--accent-color) disabled:opacity-60 disabled:cursor-not-allowed py-3 px-6 text-sm sm:text-base font-medium tracking-wide cursor-pointer transition-colors duration-300"
                                 >
-                                    Send
+                                    {status === 'loading' ? 'Sending…' : 'Send'}
                                 </button>
                             </div>
                         </form>
