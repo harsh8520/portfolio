@@ -111,19 +111,19 @@ const ProjectDetailClient = ({ project }) => {
 
     return (
         <>
-            <main className="lg:px-55 px-8 relative">
-                <div className="pt-8 text-2xl sticky top-0 cursor-pointer z-3 w-fit">
+            <main className="lg:px-55 px-5 sm:px-8 relative">
+                <div className="pt-8 text-xl sm:text-2xl sticky top-0 cursor-pointer z-3 w-fit">
                     <Link href="/" className="para-text text-(--accent-color)">
                         &lt; Back
                     </Link>
                 </div>
 
-                <h1 ref={titleRef} className="title-text text-3xl lg:text-6xl font-medium pt-22 lg:pt-20 fixed top-0 z-0">
+                <h1 ref={titleRef} className="title-text text-3xl sm:text-4xl lg:text-6xl font-medium pt-20 lg:pt-20 pr-5 sm:pr-8 lg:pr-55 fixed top-0 z-0">
                     {project.title}
                 </h1>
 
-                <div className="flex flex-col gap-25">
-                    <div className="w-full flex flex-col z-2 gap-20 py-25 lg:py-30">
+                <div className="flex flex-col gap-14 lg:gap-25">
+                    <div className="w-full flex flex-col z-2 gap-10 sm:gap-14 lg:gap-20 py-24 lg:py-30">
                         {project.images.map((img, i) => (
                             <motion.img
                                 initial={{
@@ -141,67 +141,67 @@ const ProjectDetailClient = ({ project }) => {
                         ))}
                     </div>
 
-                    <div className="border-t-2 border-(--accent-color) lg:h-[80vh] flex flex-col gap-8">
-                        <div className="w-full md:w-full lg:w-[80%] flex flex-col gap-8 pt-8" ref={descriptionRef} >
+                    <div className="border-t-2 border-(--accent-color) lg:min-h-[80vh] flex flex-col gap-6 lg:gap-8">
+                        <div className="w-full lg:w-[80%] flex flex-col gap-6 lg:gap-8 pt-8" ref={descriptionRef} >
                             {project.description.map((para, i) => (
                                 <p
                                     key={i}
-                                    className="para-text font-light text-lg lg:text-2xl leading-10"
+                                    className="para-text font-light text-base sm:text-lg lg:text-2xl leading-relaxed lg:leading-10"
                                 >
                                     {para}
                                 </p>
                             ))}
                         </div>
 
-                        <h3 className="py-2 border-b-2 border-(--accent-color) text-3xl title-text font-normal">
+                        <h3 className="py-2 border-b-2 border-(--accent-color) text-2xl lg:text-3xl title-text font-normal">
                             Tech Stack
                         </h3>
 
-                        <div className="flex flex-wrap gap-8 lg:justify-around pt-2 pointer-events-none select-none" ref={techStackRef}>
+                        <div className="flex flex-wrap gap-3 sm:gap-5 lg:gap-8 lg:justify-around pt-2 pointer-events-none select-none" ref={techStackRef}>
                             {project.techStack.map((tech, i) => (
                                 <div
                                     key={i}
-                                    className="para-text tech-item border border-(--accent-color) text-2xl py-2 px-6 rounded-full font-light"
+                                    className="para-text tech-item border border-(--accent-color) text-base sm:text-xl lg:text-2xl py-1.5 px-4 lg:py-2 lg:px-6 rounded-full font-light"
                                 >
                                     <p>{tech}</p>
                                 </div>
                             ))}
                         </div>
 
-                        <div className="flex justify-between lg:gap-24 py-15" ref={linksRef} >
+                        <div className="flex flex-wrap justify-between gap-6 lg:gap-24 py-10 lg:py-15" ref={linksRef} >
 
                             {project.github && (
                                 <Link
                                     href={project.github}
-                                    className="flex justify-center items-center gap-4 lg:gap-4 project-link"
+                                    className="flex justify-center items-center gap-3 lg:gap-4 project-link"
                                 >
                                     <img
                                         src="/github-icon.svg"
-                                        className="lg:w-10"
+                                        className="w-6 sm:w-8 lg:w-10"
                                     />
 
-                                    <p className="para-text text-xl lg:text-3xl">
+                                    <p className="para-text text-lg sm:text-xl lg:text-3xl">
                                         Github Repo
                                     </p>
 
                                     <img
                                         src="/Arrow_Up_Right.svg"
-                                        className="lg:w-10"
+                                        className="w-6 sm:w-8 lg:w-10"
                                     />
                                 </Link>
                             )}
 
                             <Link
                                 href={project.liveDemo}
-                                className="flex justify-center items-center gap-6 project-link"
+                                className="flex justify-center items-center gap-3 sm:gap-6 project-link"
                             >
-                                <p className="para-text text-xl lg:text-3xl">
+                                <p className="para-text text-lg sm:text-xl lg:text-3xl">
                                     Live
                                 </p>
 
                                 <img
                                     src="/Arrow_Up_Right.svg"
-                                    className="lg:w-10"
+                                    className="w-6 sm:w-8 lg:w-10"
                                 />
                             </Link>
                         </div>

@@ -1,6 +1,7 @@
 "use client"
 import HamburgerIcon from "@/providers/HamburgerIcon";
 import MobileMenu from "@/providers/MobileMenu";
+import { useLenis } from "lenis/react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,6 +12,18 @@ export default function SideNav() {
     const iconSize = 32
     const [isOpen, setIsOpen] = useState(false)
     const pathName = usePathname()
+    const lenis = useLenis()
+
+    const handleServicesClick = (e) => {
+        if (pathName === '/') {
+            e.preventDefault()
+            if (lenis) {
+                lenis.scrollTo('#services', { duration: 1.4 })
+            } else {
+                document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })
+            }
+        }
+    }
 
     console.log(pathName)
     if(pathName.startsWith('/projects/')) return null
@@ -18,11 +31,11 @@ export default function SideNav() {
     return (
         <>
 
-            <div className="hidden fixed pt-50 left-10 lg:flex flex-col gap-12 z-20">
+            <div className="site-sidenav hidden fixed pt-50 left-10 lg:flex flex-col gap-12 z-20">
                 <nav className="flex flex-col gap-8 text-3xl justify-center">
                     <Link href="/">Home</Link>
                     <Link href="/#about">About</Link>
-                    <Link href="/#services">Services</Link>
+                    <Link href="/#services" onClick={handleServicesClick}>Services</Link>
                     <Link href="/projects">Projects</Link>
                 </nav>
 
@@ -69,7 +82,7 @@ export default function SideNav() {
             </div>
 
 
-            <div className="fixed z-11 lg:hidden w-full flex justify-end">
+            <div className="site-sidenav fixed z-11 lg:hidden w-full flex justify-end">
                 <button
                     className={`hamburger ${isOpen ? "open" : ""} z-11  lg:hidden`}
                     onClick={() => setIsOpen(!isOpen)}

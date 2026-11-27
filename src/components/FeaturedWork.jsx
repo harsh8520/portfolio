@@ -166,7 +166,7 @@ const FeaturedWork = () => {
 
                 {/* TITLE */}
 
-                <h2 className="absolute w-full text-center top-[50%] right-[50%] translate-x-[50%] translate-y-[-50%] font-semibold title-text text-5xl">
+                <h2 className="absolute w-full px-4 text-center top-[50%] right-[50%] translate-x-[50%] translate-y-[-50%] font-semibold title-text text-3xl sm:text-4xl lg:text-5xl">
                     FEATURED WORK
                 </h2>
 
@@ -177,9 +177,9 @@ const FeaturedWork = () => {
                     <Link
                         href='/projects/shiv-shakti'
                         ref={project1Ref}
-                        className="absolute w-[150%] left-[95%] lg:w-[80%]"
+                        className="absolute top-[8%] sm:top-[4%] lg:top-0 w-[85%] sm:w-[70%] lg:w-[60%] left-[95%]"
                     >
-                        <img src="/project-1.png" />
+                        <img src="/project-1.png" className="w-full h-auto" />
                     </Link>
 
 
@@ -188,9 +188,9 @@ const FeaturedWork = () => {
                     <Link
                         href='/projects/budget-quest-saga'
                         ref={project2Ref}
-                        className="absolute w-[150%] bottom-0 md:bottom-0 right-[-200%] lg:right-[-80%] lg:w-[80%]"
+                        className="absolute bottom-[8%] sm:bottom-[4%] lg:bottom-0 w-[85%] sm:w-[70%] lg:w-[60%] right-[-140%] sm:right-[-100%] lg:right-[-80%]"
                     >
-                        <img src="/project-2.png" />
+                        <img src="/project-2.png" className="w-full h-auto" />
                     </Link>
                 </div>
 
@@ -203,10 +203,10 @@ const FeaturedWork = () => {
                         justify-center
                         items-center
                         w-max
-                        gap-4
+                        gap-3 sm:gap-4
                         absolute
                         z-30
-                        top-[60%]
+                        top-[62%] sm:top-[60%]
                         left-[50%]
                         translate-x-[0%]
                         translate-y-[-50%]
@@ -218,11 +218,11 @@ const FeaturedWork = () => {
                     {/* TEXT */}
                     <div className="relative h-max overflow-hidden">
 
-                        <h3 className="view-text block text-4xl w-fit font-semibold">
+                        <h3 className="view-text block text-2xl sm:text-3xl lg:text-4xl w-fit font-semibold">
                             View More
                         </h3>
 
-                        <h3 className="view-text block absolute left-0 top-full text-4xl w-fit font-semibold">
+                        <h3 className="view-text block absolute left-0 top-full text-2xl sm:text-3xl lg:text-4xl w-fit font-semibold">
                             View More
                         </h3>
 
@@ -230,7 +230,7 @@ const FeaturedWork = () => {
 
                     {/* ARROW */}
                     <Image
-                        className="view-arrow"
+                        className="view-arrow w-7 h-7 sm:w-9 sm:h-9 lg:w-10 lg:h-10"
                         src="/Arrow_Up_Right.svg"
                         alt="View More"
                         width={40}

@@ -1,8 +1,24 @@
+import { useLenis } from "lenis/react";
 import { motion } from "motion/react";
 import { Link } from "next-transition-router";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 const MobileMenu = ({ setIsOpen, iconSize, isOpen }) => {
+    const pathName = usePathname();
+    const lenis = useLenis();
+
+    const handleServicesClick = (e) => {
+        setIsOpen(false);
+        if (pathName === "/") {
+            e.preventDefault();
+            if (lenis) {
+                lenis.scrollTo("#services", { duration: 1.4 });
+            } else {
+                document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+    };
 
     const iconContainerVariants = {
         hidden: {
@@ -141,8 +157,8 @@ const MobileMenu = ({ setIsOpen, iconSize, isOpen }) => {
                     <Link href="/#about">About</Link>
                 </motion.div>
 
-                <motion.div onClick={() => setIsOpen(!isOpen)} variants={itemVariants}>
-                    <Link href="/#services">Services</Link>
+                <motion.div variants={itemVariants}>
+                    <Link href="/#services" onClick={handleServicesClick}>Services</Link>
                 </motion.div>
 
                 <motion.div onClick={() => setIsOpen(!isOpen)} variants={itemVariants}>

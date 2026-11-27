@@ -4,6 +4,7 @@ import { motion } from 'motion/react'
 import Image from 'next/image'
 import { useEffect, useRef } from 'react'
 import SplitType from 'split-type'
+import heroImage from '../../public/hero-image.jpeg'
 
 const Herotext = () => {
     const textRef = useRef(null)
@@ -68,7 +69,7 @@ const Herotext = () => {
 
     return (
         <>
-            <div className='relative pt-8'>
+            <div className='relative pt-8 lg:flex lg:items-center lg:gap-10 xl:gap-14 lg:pl-6 xl:pl-20'>
                 <motion.div
                     initial={{
                         y: -15,
@@ -85,14 +86,13 @@ const Herotext = () => {
                         duration: 0.3,
                         delay: 0.4
                     }}
-                    className='relative pl-25 h-fit overflow-hidden'
+                    className='relative flex justify-center sm:block shrink-0 h-fit overflow-hidden'
                 >
                     <Image
-                        src='/hero-image.jpeg'
-                        alt="Image"
-                        width={250}
-                        height={250}
-                        className="hero-image"
+                        src={heroImage}
+                        alt="Harsh Asoriya"
+                        priority
+                        className="hero-image aspect-square object-cover"
                     />
                 </motion.div>
 
@@ -101,7 +101,7 @@ const Herotext = () => {
                     initial='hidden'
                     animate='visible'
 
-                    className="py-8 para-text tracking-tight text-[16px] leading-8 lg:leading-10 font-medium relative lg:absolute lg:bottom-[50%] lg:translate-y-[50%] lg:max-w-150 lg:left-110 lg:text-xl">
+                    className="py-8 lg:py-0 para-text tracking-tight text-[16px] leading-8 lg:leading-9 xl:leading-10 font-medium lg:max-w-md xl:max-w-lg lg:text-lg xl:text-xl">
                     <p
                         variants={childrenVariant}
                         className="para-text"

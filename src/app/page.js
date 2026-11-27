@@ -3,12 +3,13 @@ import HeroSection from '../components/HeroSection'
 import AboutMe from '@/components/AboutMe'
 import FeaturedWork from '@/components/FeaturedWork'
 import WhatIBuild from '@/components/WhatIBuild'
+import Footer from '@/components/Footer'
 
 export default function Home() {
     return (
-        <main className='pt-25'>
+        <main className='pt-20 lg:pt-25'>
 
-            <div className='px-3 lg:pl-85 lg:pt-25 lg:pr-25'>
+            <div className='px-4 sm:px-8 lg:pl-85 lg:pt-25 lg:pr-25'>
                 <HeroSection />
             </div>
             <Marque />
@@ -19,6 +20,7 @@ export default function Home() {
 
             <FeaturedWork />
             <WhatIBuild />
+            <Footer />
 
         </main>
     )

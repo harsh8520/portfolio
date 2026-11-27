@@ -9,7 +9,7 @@ export default function HeroSection() {
 
             <SplitText
                 text="BUILDING"
-                className="title-text font-semibold text-4xl lg:text-7xl tracking-tight leading-8 lg:leading-[0.8]"
+                className="title-text font-semibold text-4xl lg:text-6xl xl:text-7xl tracking-tight leading-8 lg:leading-[0.85]"
                 delay={25}
                 duration={1}
                 ease="power3.out"
@@ -24,7 +24,7 @@ export default function HeroSection() {
             />
             <SplitText
                 text="&nbsp;MODERN&nbsp;"
-                className="text-(--accent-color) title-text font-semibold text-4xl lg:text-7xl tracking-tight leading-8 lg:leading-[0.8]"
+                className="text-(--accent-color) title-text font-semibold text-4xl lg:text-6xl xl:text-7xl tracking-tight leading-8 lg:leading-[0.85]"
                 delay={25}
                 duration={1}
                 ease="power3.out"
@@ -39,7 +39,7 @@ export default function HeroSection() {
             />
             <SplitText
                 text="DIGITAL EXPERIENCES"
-                className="title-text font-semibold text-4xl lg:text-7xl tracking-tight leading-8 lg:leading-[0.8]"
+                className="title-text font-semibold text-4xl lg:text-6xl xl:text-7xl tracking-tight leading-8 lg:leading-[0.85]"
                 delay={50}
                 duration={1}
                 ease="power3.out"

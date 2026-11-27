@@ -21,7 +21,13 @@
 body {
     background: var(--primary);
     color: var(--secondary);
-   
+    overflow-x: clip;
+    transition: color 0.45s ease;
+}
+
+body.footer-dark {
+    --primary: #393E41;
+    --secondary: #F6F7EB;
 }
 
 .transition-grid {
@@ -118,12 +124,31 @@ body {
 
 .hero-image {
     filter: grayscale();
-    transform: scaleX(-1);
-    width: 300px;
+    width: 230px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+@media (min-width: 640px) {
+    .hero-image {
+        width: 270px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-image {
+        width: 300px;
+    }
 }
 
 .custom-scroll-text {
-    font-size: 4rem;
+    font-size: 2.25rem;
+}
+
+@media (min-width: 1024px) {
+    .custom-scroll-text {
+        font-size: 4rem;
+    }
 }
 
 .about-text {
