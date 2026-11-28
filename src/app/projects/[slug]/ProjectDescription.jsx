@@ -113,7 +113,7 @@ const ProjectDetailClient = ({ project }) => {
         <>
             <main className="lg:px-55 px-5 sm:px-8 relative">
                 <div className="pt-8 text-xl sm:text-2xl sticky top-0 cursor-pointer z-3 w-fit">
-                    <Link href="/" className="para-text text-(--accent-color)">
+                    <Link href="/projects" className="para-text text-(--accent-color)">
                         &lt; Back
                     </Link>
                 </div>
