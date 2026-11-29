@@ -14,6 +14,17 @@ export default function SideNav() {
     const pathName = usePathname()
     const lenis = useLenis()
 
+    const handleHomeClick = (e) => {
+        if (pathName === '/') {
+            e.preventDefault()
+            if (lenis) {
+                lenis.scrollTo(0, { duration: 1.4 })
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+            }
+        }
+    }
+
     const handleServicesClick = (e) => {
         if (pathName === '/') {
             e.preventDefault()
@@ -30,8 +41,25 @@ export default function SideNav() {
             e.preventDefault()
             if (lenis) {
                 lenis.scrollTo('#contact', { duration: 1.4 })
-            } else {
+            }
+            else {
                 document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+            }
+        } else {
+            e.preventDefault()
+            window.location.href = '/#contact'
+        }
+        
+    }
+
+    const handleAboutClick = (e) => {
+        if (pathName === '/') {
+            e.preventDefault()
+            if (lenis) {
+                lenis.scrollTo('#about', { duration: 1.4 })
+            }
+            else {
+                document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })
             }
         }
     }
@@ -44,8 +72,8 @@ export default function SideNav() {
 
             <div className="site-sidenav hidden fixed pt-50 left-10 lg:flex flex-col gap-12 z-20">
                 <nav className="flex flex-col gap-8 text-3xl justify-center">
-                    <Link href="/">Home</Link>
-                    <Link href="/#about">About</Link>
+                    <Link href="/" onClick={handleHomeClick}>Home</Link>
+                    <Link href="/#about" onClick={handleAboutClick}>About</Link>
                     <Link href="/#services" onClick={handleServicesClick}>Services</Link>
                     <Link href="/projects">Projects</Link>
                     <Link href="/#contact" onClick={handleContactClick} className="text-(--accent-color) hover:opacity-80 transition-opacity">Contact</Link>

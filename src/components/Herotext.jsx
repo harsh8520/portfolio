@@ -119,6 +119,10 @@ const Herotext = () => {
                     <motion.button
                         variants={childrenVariant}
                         onClick={() => {
+                            if (window.location.pathname !== '/') {
+                                window.location.href = '/#contact'
+                                return
+                            }
                             if (lenis) {
                                 lenis.scrollTo('#contact', { duration: 1.6 })
                             } else {

@@ -8,6 +8,18 @@ const MobileMenu = ({ setIsOpen, iconSize, isOpen }) => {
     const pathName = usePathname();
     const lenis = useLenis();
 
+    const handleHomeClick = (e) => {
+        setIsOpen(false);
+        if (pathName === "/") {
+            e.preventDefault();
+            if (lenis) {
+                lenis.scrollTo(0, { duration: 1.4 });
+            } else {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        }
+    };
+
     const handleServicesClick = (e) => {
         setIsOpen(false);
         if (pathName === "/") {
@@ -28,6 +40,21 @@ const MobileMenu = ({ setIsOpen, iconSize, isOpen }) => {
                 lenis.scrollTo("#contact", { duration: 1.4 });
             } else {
                 document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+            }
+        } else {
+            e.preventDefault();
+            window.location.href = "/#contact";
+        }
+    };
+
+    const handleAboutClick = (e) => {
+        setIsOpen(false);
+        if (pathName === "/") {
+            e.preventDefault();
+            if (lenis) {
+                lenis.scrollTo("#about", { duration: 1.4 });
+            } else {
+                document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
             }
         }
     };
@@ -162,11 +189,11 @@ const MobileMenu = ({ setIsOpen, iconSize, isOpen }) => {
                 className="flex flex-col gap-8 text-4xl justify-center">
 
                 <motion.div onClick={() => setIsOpen(!isOpen)} variants={itemVariants}>
-                    <Link href="/" >Home</Link>
+                    <Link href="/" onClick={handleHomeClick}>Home</Link>
                 </motion.div>
 
                 <motion.div onClick={() => setIsOpen(!isOpen)} variants={itemVariants}>
-                    <Link href="/#about">About</Link>
+                    <Link href="/#about" onClick={handleAboutClick}>About</Link>
                 </motion.div>
 
                 <motion.div variants={itemVariants}>

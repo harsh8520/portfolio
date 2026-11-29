@@ -186,7 +186,7 @@ const FeaturedWork = () => {
 
                     {/* PROJECT 2 */}
                     <Link
-                        href='/projects/budget-quest-saga'
+                        href='/projects/eventdesk'
                         ref={project2Ref}
                         className="absolute bottom-[8%] sm:bottom-[4%] lg:bottom-0 w-[85%] sm:w-[70%] lg:w-[60%] right-[-140%] sm:right-[-100%] lg:right-[-80%]"
                     >
