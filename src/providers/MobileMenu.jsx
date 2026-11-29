@@ -214,22 +214,6 @@ const MobileMenu = ({ setIsOpen, iconSize, isOpen }) => {
                         height={iconSize}
                     />
                 </motion.a>
-
-                <motion.a
-                    variants={iconVariants}
-
-
-                    href="https://www.linkedin.com/in/harsh-asoriya-510b03216?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    <Image
-                        src="/instagram-icon.svg"
-                        alt="Instagram"
-                        width={iconSize}
-                        height={iconSize}
-                    />
-                </motion.a>
             </div>
         </motion.div>
     )
